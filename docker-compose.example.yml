@@ -1,0 +1,14 @@
+# Put this next to Home Assistant on the same Docker network, then in HA:
+# Settings > Devices & services > Add integration > Wyoming Protocol,
+# host = wyoming-sherpa-streaming (or this machine's IP if you publish the port), port = 10300.
+services:
+  wyoming-sherpa-streaming:
+    build: .
+    container_name: wyoming-sherpa-streaming
+    command: --uri tcp://0.0.0.0:10300 --model-dir /data/model --threads 2
+    volumes:
+      - ./model:/data/model:ro
+    # Uncomment if Home Assistant isn't on this Docker network (e.g. HA OS on another box):
+    # ports:
+    #   - "10300:10300"
+    restart: unless-stopped
